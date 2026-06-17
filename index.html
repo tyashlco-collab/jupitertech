@@ -1,0 +1,1402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jupiter Tech — AI-Powered Software Engineering</title>
+<meta name="description" content="Jupiter Tech builds production-grade software, APIs, and cloud infrastructure for startups and enterprises worldwide. AI-powered engineering that delivers 5x faster.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet">
+<style>
+/* ===== CSS VARIABLES ===== */
+:root {
+  --bg-base: #0A0A0F;
+  --bg-card: #12121A;
+  --bg-surface: #1A1A25;
+  --bg-elevated: #22222F;
+  --accent: #C43E3E;
+  --accent-light: #FF6B6B;
+  --accent-gradient: linear-gradient(135deg, #C43E3E, #FF6B6B);
+  --text-primary: #F0F0F5;
+  --text-secondary: #9090A8;
+  --text-muted: #5A5A70;
+  --border: rgba(255,255,255,0.06);
+  --border-accent: rgba(196,62,62,0.35);
+  --glow-red: radial-gradient(ellipse 600px 400px at 50% 50%, rgba(196,62,62,0.12) 0%, transparent 70%);
+  --font-head: 'Outfit', sans-serif;
+  --font-body: 'DM Sans', sans-serif;
+  --radius: 12px;
+  --radius-lg: 20px;
+  --transition: 0.3s cubic-bezier(0.4,0,0.2,1);
+}
+
+/* ===== RESET & BASE ===== */
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;font-size:16px}
+body{background:var(--bg-base);color:var(--text-primary);font-family:var(--font-body);line-height:1.6;overflow-x:hidden}
+img{max-width:100%;height:auto;display:block}
+a{text-decoration:none;color:inherit}
+button{font-family:var(--font-body);cursor:pointer;border:none;outline:none}
+ul{list-style:none}
+section{padding:100px 0}
+
+.container{max-width:1200px;margin:0 auto;padding:0 24px}
+.container-wide{max-width:1400px;margin:0 auto;padding:0 24px}
+
+/* ===== TYPOGRAPHY ===== */
+h1,h2,h3,h4{font-family:var(--font-head);line-height:1.15}
+h1{font-size:clamp(2.4rem,5vw,4rem);font-weight:900}
+h2{font-size:clamp(2rem,4vw,3rem);font-weight:800}
+h3{font-size:1.25rem;font-weight:700}
+.gradient-text{background:var(--accent-gradient);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.section-label{display:inline-flex;align-items:center;gap:8px;font-size:0.8rem;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:var(--accent);background:rgba(196,62,62,0.1);border:1px solid var(--border-accent);padding:6px 14px;border-radius:50px;margin-bottom:20px}
+.section-title{font-family:var(--font-head);font-weight:800;color:var(--text-primary);margin-bottom:16px}
+.section-desc{color:var(--text-secondary);max-width:640px;font-size:1.05rem;line-height:1.7}
+
+/* ===== SCROLLBAR ===== */
+::-webkit-scrollbar{width:6px;height:6px}
+::-webkit-scrollbar-track{background:var(--bg-base)}
+::-webkit-scrollbar-thumb{background:var(--bg-surface);border-radius:3px}
+::-webkit-scrollbar-thumb:hover{background:var(--accent)}
+
+/* ===== BUTTONS ===== */
+.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 28px;border-radius:8px;font-weight:600;font-size:0.95rem;transition:var(--transition);cursor:pointer;font-family:var(--font-body)}
+.btn-primary{background:var(--accent-gradient);color:#fff;border:none}
+.btn-primary:hover{opacity:0.88;transform:translateY(-2px);box-shadow:0 8px 30px rgba(196,62,62,0.35)}
+.btn-outline{background:transparent;color:var(--text-primary);border:1.5px solid rgba(255,255,255,0.18)}
+.btn-outline:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-2px)}
+.btn-sm{padding:9px 20px;font-size:0.875rem}
+
+/* ===== FADE IN ANIMATIONS ===== */
+.fade-in{opacity:0;transform:translateY(24px);transition:opacity 0.7s ease,transform 0.7s ease}
+.fade-in.visible{opacity:1;transform:translateY(0)}
+.fade-in-left{opacity:0;transform:translateX(-30px);transition:opacity 0.7s ease,transform 0.7s ease}
+.fade-in-left.visible{opacity:1;transform:translateX(0)}
+.fade-in-right{opacity:0;transform:translateX(30px);transition:opacity 0.7s ease,transform 0.7s ease}
+.fade-in-right.visible{opacity:1;transform:translateX(0)}
+
+/* ===== NAVBAR ===== */
+#navbar{position:fixed;top:0;left:0;right:0;z-index:1000;padding:20px 0;transition:var(--transition)}
+#navbar.scrolled{background:rgba(10,10,15,0.95);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-bottom:1px solid var(--border);padding:14px 0}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;gap:24px}
+.nav-logo{font-family:var(--font-head);font-weight:800;font-size:1.4rem;white-space:nowrap}
+.nav-logo span{color:var(--accent)}
+.nav-links{display:flex;align-items:center;gap:6px}
+.nav-links a{padding:8px 14px;border-radius:6px;font-size:0.875rem;font-weight:500;color:var(--text-secondary);transition:var(--transition)}
+.nav-links a:hover,.nav-links a.active{color:var(--text-primary);background:var(--bg-surface)}
+.nav-cta{display:flex;align-items:center;gap:12px}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:4px;background:none;border:none}
+.hamburger span{display:block;width:24px;height:2px;background:var(--text-primary);border-radius:2px;transition:var(--transition)}
+.hamburger.open span:nth-child(1){transform:rotate(45deg) translate(5px,5px)}
+.hamburger.open span:nth-child(2){opacity:0}
+.hamburger.open span:nth-child(3){transform:rotate(-45deg) translate(5px,-5px)}
+.mobile-menu{display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(10,10,15,0.98);backdrop-filter:blur(20px);z-index:999;flex-direction:column;align-items:center;justify-content:center;gap:8px}
+.mobile-menu.open{display:flex}
+.mobile-menu a{font-family:var(--font-head);font-size:1.6rem;font-weight:700;color:var(--text-secondary);padding:12px 24px;border-radius:8px;transition:var(--transition)}
+.mobile-menu a:hover{color:var(--text-primary)}
+.mobile-menu .btn{margin-top:16px}
+.mobile-close{position:absolute;top:24px;right:24px;background:none;border:none;color:var(--text-primary);font-size:1.8rem;cursor:pointer;line-height:1}
+
+/* ===== HERO ===== */
+#hero{min-height:100vh;display:flex;align-items:center;padding:120px 0 80px;position:relative;overflow:hidden}
+.hero-bg{position:absolute;inset:0;pointer-events:none}
+.hero-bg::before{content:'';position:absolute;top:-20%;left:-10%;width:600px;height:600px;background:radial-gradient(circle,rgba(196,62,62,0.07) 0%,transparent 65%);border-radius:50%}
+.hero-bg::after{content:'';position:absolute;bottom:-10%;right:-5%;width:500px;height:500px;background:radial-gradient(circle,rgba(196,62,62,0.05) 0%,transparent 65%);border-radius:50%}
+.hero-inner{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center;position:relative;z-index:1}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(74,222,128,0.07);border:1px solid rgba(74,222,128,0.2);color:#A7F3D0;padding:7px 16px;border-radius:50px;font-size:0.82rem;font-weight:600;margin-bottom:24px;letter-spacing:0.04em}
+.pulse-dot{width:8px;height:8px;background:#4ADE80;border-radius:50%;animation:pulse-green 2s infinite}
+@keyframes pulse-green{0%,100%{box-shadow:0 0 0 0 rgba(74,222,128,0.5)}50%{box-shadow:0 0 0 6px rgba(74,222,128,0)}}
+.hero-title{margin-bottom:24px;letter-spacing:-0.02em}
+.hero-sub{color:var(--text-secondary);font-size:1.1rem;line-height:1.75;margin-bottom:36px;max-width:540px}
+.hero-actions{display:flex;flex-wrap:wrap;gap:14px;margin-bottom:24px}
+.avail-badge{display:inline-flex;align-items:center;gap:8px;color:var(--text-muted);font-size:0.85rem}
+.avail-dot{width:7px;height:7px;background:#4ADE80;border-radius:50%;animation:pulse-green 2.5s infinite}
+.hero-terminal{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius-lg);overflow:hidden;font-family:'Courier New',monospace}
+.terminal-header{background:var(--bg-surface);padding:12px 16px;display:flex;align-items:center;gap:8px}
+.terminal-header span{font-size:0.75rem;color:var(--text-muted)}
+.dot{width:12px;height:12px;border-radius:50%}
+.dot-red{background:#FF5F56}
+.dot-yellow{background:#FFBD2E}
+.dot-green{background:#27C93F}
+.terminal-body{padding:24px;font-size:0.875rem;line-height:1.8;color:#E0E0F0;min-height:240px}
+.term-comment{color:#5A7A5A}
+.term-key{color:#79A7D3}
+.term-str{color:#CE9178}
+.term-arr{color:#DCDCAA}
+.term-bool{color:#569CD6}
+.term-cursor{display:inline-block;width:2px;height:1em;background:var(--accent-light);margin-left:2px;animation:blink 1s step-end infinite;vertical-align:middle}
+@keyframes blink{50%{opacity:0}}
+.hero-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--border);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;margin-top:64px}
+.hero-stat{background:var(--bg-card);padding:28px 20px;text-align:center}
+.hero-stat-num{font-family:var(--font-head);font-size:2.2rem;font-weight:900;background:var(--accent-gradient);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1.1}
+.hero-stat-label{font-size:0.8rem;color:var(--text-muted);margin-top:4px;font-weight:500}
+
+/* ===== TRUSTED BY ===== */
+#trusted{padding:40px 0;border-top:1px solid var(--border);border-bottom:1px solid var(--border);background:var(--bg-card)}
+.trusted-label{text-align:center;font-size:0.75rem;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;color:var(--text-muted);margin-bottom:24px}
+.trusted-list{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:10px 24px}
+.trusted-list span{font-size:0.8rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:var(--text-muted);padding:6px 16px;border:1px solid var(--border);border-radius:50px}
+
+/* ===== SERVICES ===== */
+#services{background:var(--bg-base)}
+.services-header{text-align:center;margin-bottom:56px}
+.services-header .section-desc{margin:0 auto}
+.services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.service-card{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius-lg);padding:36px 32px;position:relative;overflow:hidden;transition:var(--transition);cursor:default}
+.service-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--accent-gradient);transform:scaleX(0);transform-origin:left;transition:var(--transition)}
+.service-card:hover{transform:translateY(-8px);border-color:var(--border-accent);box-shadow:0 20px 60px rgba(0,0,0,0.4)}
+.service-card:hover::before{transform:scaleX(1)}
+.service-icon{font-size:2rem;margin-bottom:20px;display:block}
+.service-card h3{margin-bottom:12px;font-size:1.15rem}
+.service-card p{color:var(--text-secondary);font-size:0.925rem;line-height:1.7}
+
+/* ===== AI POWERED ===== */
+#ai-powered{background:var(--bg-base);position:relative;overflow:hidden}
+.ai-glow{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:800px;height:600px;background:radial-gradient(ellipse,rgba(196,62,62,0.1) 0%,transparent 65%);pointer-events:none;border-radius:50%}
+.ai-inner{position:relative;z-index:1;text-align:center}
+.ai-inner .section-desc{margin:0 auto 52px}
+.ai-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-bottom:52px}
+.ai-card{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius-lg);padding:32px 24px;text-align:center;transition:var(--transition)}
+.ai-card:hover{border-color:var(--border-accent);transform:translateY(-6px)}
+.ai-card-icon{font-size:2rem;margin-bottom:16px;display:block}
+.ai-card h3{margin-bottom:10px;font-size:1rem}
+.ai-card p{color:var(--text-secondary);font-size:0.875rem;line-height:1.65}
+.ai-multiplier{display:inline-flex;align-items:center;gap:20px;background:var(--bg-card);border:1px solid var(--border-accent);border-radius:var(--radius-lg);padding:24px 40px}
+.ai-mult-num{font-family:var(--font-head);font-size:3.5rem;font-weight:900;background:var(--accent-gradient);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1}
+.ai-mult-text{text-align:left}
+.ai-mult-text strong{display:block;font-family:var(--font-head);font-size:1.1rem;color:var(--text-primary)}
+.ai-mult-text span{color:var(--text-secondary);font-size:0.875rem}
+
+/* ===== HOW WE WORK ===== */
+#how-we-work{background:var(--bg-card);position:relative;overflow:hidden}
+.steps-header{text-align:center;margin-bottom:64px}
+.steps-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:0;position:relative}
+.steps-grid::before{content:'';position:absolute;top:36px;left:calc(12.5% + 20px);right:calc(12.5% + 20px);height:2px;background:linear-gradient(90deg,var(--accent),var(--accent-light));z-index:0}
+.step-item{text-align:center;padding:0 24px;position:relative;z-index:1}
+.step-num{width:72px;height:72px;background:var(--accent-gradient);border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--font-head);font-weight:900;font-size:1.3rem;color:#fff;margin:0 auto 24px;box-shadow:0 0 0 8px var(--bg-card),0 0 0 9px rgba(196,62,62,0.25)}
+.step-title{font-family:var(--font-head);font-weight:700;font-size:1.1rem;margin-bottom:10px;color:var(--text-primary)}
+.step-desc{color:var(--text-secondary);font-size:0.875rem;line-height:1.7}
+
+/* ===== INDUSTRIES ===== */
+#industries{background:var(--bg-base)}
+.industries-header{text-align:center;margin-bottom:52px}
+.industries-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.industry-card{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius-lg);padding:32px 24px;text-align:center;transition:var(--transition)}
+.industry-card:hover{border-color:var(--border-accent);transform:translateY(-4px)}
+.industry-icon{font-size:2.2rem;margin-bottom:14px;display:block}
+.industry-card h3{font-size:1rem;margin-bottom:8px}
+.industry-card p{color:var(--text-secondary);font-size:0.825rem;line-height:1.6}
+
+/* ===== TECH STACK ===== */
+#tech-stack{background:var(--bg-card)}
+.tech-header{text-align:center;margin-bottom:52px}
+.tech-category{margin-bottom:44px}
+.tech-cat-label{font-size:0.75rem;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:var(--accent);margin-bottom:20px;padding-bottom:10px;border-bottom:1px solid var(--border)}
+.tech-row{display:flex;flex-wrap:wrap;gap:16px}
+.tech-item{display:flex;flex-direction:column;align-items:center;gap:8px;background:var(--bg-elevated);border:1px solid var(--border);border-radius:10px;padding:16px 20px;min-width:80px;transition:var(--transition);cursor:default}
+.tech-item:hover{border-color:var(--border-accent);transform:translateY(-3px)}
+.tech-item img{width:36px;height:36px;object-fit:contain}
+.tech-item span{font-size:0.725rem;font-weight:600;color:var(--text-secondary);text-align:center;white-space:nowrap}
+.tech-icon-fallback{width:36px;height:36px;background:var(--bg-surface);border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:1.1rem}
+
+/* ===== ABOUT ===== */
+#about{background:var(--bg-base)}
+.about-inner{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
+.about-label{display:block;font-size:0.75rem;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:var(--accent);margin-bottom:16px}
+.about-title{font-family:var(--font-head);font-weight:800;font-size:clamp(1.8rem,3vw,2.6rem);margin-bottom:24px;line-height:1.2}
+.about-text{color:var(--text-secondary);font-size:1rem;line-height:1.8;margin-bottom:36px}
+.about-values{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.value-card{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:20px;display:flex;align-items:center;gap:12px}
+.value-icon{font-size:1.2rem}
+.value-card span{font-size:0.9rem;font-weight:600;color:var(--text-primary)}
+.about-right{display:flex;flex-direction:column;gap:24px}
+.about-founder-card{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius-lg);padding:36px;position:relative;overflow:hidden}
+.about-founder-card::before{content:'';position:absolute;top:0;left:0;right:0;height:4px;background:var(--accent-gradient)}
+.founder-avatar{width:64px;height:64px;background:var(--accent-gradient);border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--font-head);font-weight:900;font-size:1.4rem;color:#fff;margin-bottom:16px}
+.founder-name{font-family:var(--font-head);font-size:1.2rem;font-weight:700;margin-bottom:4px}
+.founder-role{color:var(--accent);font-size:0.85rem;font-weight:600;margin-bottom:12px}
+.founder-bio{color:var(--text-secondary);font-size:0.9rem;line-height:1.7}
+.founder-meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.meta-tag{background:var(--bg-surface);border:1px solid var(--border);border-radius:50px;padding:4px 12px;font-size:0.75rem;color:var(--text-secondary)}
+
+/* ===== WHY US ===== */
+#why-us{background:var(--bg-card)}
+.why-header{text-align:center;margin-bottom:52px}
+.why-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.why-card{background:var(--bg-base);border:1px solid var(--border);border-radius:var(--radius-lg);padding:36px;display:flex;gap:24px;transition:var(--transition)}
+.why-card:hover{border-color:var(--border-accent);transform:translateY(-4px)}
+.why-num{font-family:var(--font-head);font-size:2.8rem;font-weight:900;background:var(--accent-gradient);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1;flex-shrink:0}
+.why-card h3{margin-bottom:8px;font-size:1.1rem}
+.why-card p{color:var(--text-secondary);font-size:0.9rem;line-height:1.7}
+
+/* ===== PORTFOLIO ===== */
+#portfolio{background:var(--bg-base)}
+.portfolio-header{text-align:center;margin-bottom:52px}
+.portfolio-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-bottom:28px}
+.proj-card{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius-lg);overflow:hidden;transition:var(--transition)}
+.proj-card:hover{transform:translateY(-6px);border-color:var(--border-accent);box-shadow:0 20px 60px rgba(0,0,0,0.4)}
+.proj-thumb{height:140px;display:flex;align-items:center;justify-content:center;font-size:3.5rem;position:relative}
+.proj-thumb::after{content:'';position:absolute;inset:0;opacity:0.15}
+.thumb-1{background:linear-gradient(135deg,#1a2a3a,#2a3a4a)}
+.thumb-2{background:linear-gradient(135deg,#1a2a2a,#1a3a3a)}
+.thumb-3{background:linear-gradient(135deg,#2a1a2a,#3a1a3a)}
+.thumb-4{background:linear-gradient(135deg,#2a2a1a,#3a3a1a)}
+.thumb-5{background:linear-gradient(135deg,#3a1a1a,#4a2a1a)}
+.thumb-6{background:linear-gradient(135deg,#1a3a1a,#2a4a2a)}
+.proj-body{padding:24px}
+.proj-title{font-family:var(--font-head);font-weight:700;font-size:1.05rem;margin-bottom:8px}
+.proj-desc{color:var(--text-secondary);font-size:0.875rem;line-height:1.65;margin-bottom:16px}
+.proj-tags{display:flex;flex-wrap:wrap;gap:6px}
+.proj-tag{background:var(--bg-surface);border:1px solid var(--border);border-radius:50px;padding:3px 10px;font-size:0.7rem;font-weight:600;color:var(--text-muted)}
+.portfolio-note{text-align:center;color:var(--text-muted);font-size:0.875rem}
+.portfolio-note a{color:var(--accent);text-decoration:underline;text-underline-offset:3px}
+
+/* ===== TESTIMONIALS ===== */
+#testimonials{background:var(--bg-card)}
+.testi-header{text-align:center;margin-bottom:40px}
+.testi-scroll{display:flex;gap:20px;overflow-x:auto;padding-bottom:16px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:thin;scrollbar-color:var(--bg-surface) transparent}
+.testi-scroll::-webkit-scrollbar{height:5px}
+.testi-scroll::-webkit-scrollbar-track{background:transparent}
+.testi-scroll::-webkit-scrollbar-thumb{background:var(--bg-elevated);border-radius:3px}
+.testi-card{background:var(--bg-elevated);border:1px solid var(--border);border-radius:var(--radius-lg);padding:32px;min-width:360px;max-width:360px;scroll-snap-align:start;flex-shrink:0;transition:var(--transition)}
+.testi-card:hover{border-color:var(--border-accent)}
+.stars{color:#F5A623;font-size:0.85rem;letter-spacing:2px;margin-bottom:16px}
+.testi-quote{color:var(--text-secondary);font-size:0.9rem;line-height:1.75;margin-bottom:20px;font-style:italic}
+.testi-author{display:flex;align-items:center;gap:12px}
+.testi-avatar{width:42px;height:42px;background:var(--accent-gradient);border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--font-head);font-weight:700;font-size:0.9rem;color:#fff;flex-shrink:0}
+.testi-name{font-weight:700;font-size:0.9rem;color:var(--text-primary)}
+.testi-meta{color:var(--text-muted);font-size:0.775rem;margin-top:2px}
+
+/* ===== BLOG ===== */
+#blog{background:var(--bg-base)}
+.blog-header{text-align:center;margin-bottom:52px}
+.blog-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.blog-card{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius-lg);padding:32px;transition:var(--transition);display:flex;flex-direction:column}
+.blog-card:hover{border-color:var(--border-accent);transform:translateY(-4px)}
+.blog-tag{font-size:0.72rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--accent);margin-bottom:14px;display:block}
+.blog-title{font-family:var(--font-head);font-weight:700;font-size:1.05rem;line-height:1.4;margin-bottom:12px;color:var(--text-primary)}
+.blog-excerpt{color:var(--text-secondary);font-size:0.875rem;line-height:1.65;margin-bottom:24px;flex:1}
+.blog-link{color:var(--accent);font-size:0.875rem;font-weight:600;display:inline-flex;align-items:center;gap:6px;transition:var(--transition)}
+.blog-link:hover{gap:10px}
+
+/* ===== CTA SECTION ===== */
+#cta-section{background:var(--bg-base);position:relative;overflow:hidden}
+.cta-glow{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:700px;height:400px;background:radial-gradient(ellipse,rgba(196,62,62,0.12) 0%,transparent 65%);pointer-events:none;border-radius:50%}
+.cta-inner{position:relative;z-index:1;text-align:center;max-width:640px;margin:0 auto}
+.cta-inner h2{margin-bottom:20px}
+.cta-inner p{color:var(--text-secondary);font-size:1.1rem;line-height:1.7;margin-bottom:40px}
+.cta-actions{display:flex;justify-content:center;flex-wrap:wrap;gap:16px}
+
+/* ===== CONTACT ===== */
+#contact{background:var(--bg-card)}
+.contact-inner{display:grid;grid-template-columns:1fr 1.4fr;gap:72px}
+.contact-info h2{margin-bottom:16px}
+.contact-info p{color:var(--text-secondary);margin-bottom:36px;font-size:0.975rem;line-height:1.7}
+.contact-details{display:flex;flex-direction:column;gap:20px}
+.contact-item{display:flex;align-items:flex-start;gap:16px}
+.contact-icon{width:44px;height:44px;background:rgba(196,62,62,0.12);border:1px solid var(--border-accent);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0}
+.contact-item-label{font-size:0.75rem;font-weight:600;text-transform:uppercase;letter-spacing:0.1em;color:var(--text-muted);margin-bottom:2px}
+.contact-item-val{color:var(--text-primary);font-size:0.925rem}
+.contact-item-val a{color:var(--text-primary)}
+.contact-item-val a:hover{color:var(--accent)}
+.response-note{margin-top:28px;padding:16px 20px;background:#0D1B12;border:1px solid #1E3D28;border-radius:10px;color:#A7F3D0;font-size:0.85rem;display:flex;align-items:center;gap:10px}
+.contact-form-wrap{background:var(--bg-base);border:1px solid var(--border);border-radius:var(--radius-lg);padding:40px}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.form-group{margin-bottom:20px}
+.form-group label{display:block;font-size:0.82rem;font-weight:600;color:var(--text-secondary);margin-bottom:8px;letter-spacing:0.04em}
+.form-group input,.form-group select,.form-group textarea{width:100%;background:var(--bg-card);border:1.5px solid var(--border);border-radius:8px;padding:12px 16px;color:var(--text-primary);font-family:var(--font-body);font-size:0.9rem;transition:var(--transition);outline:none}
+.form-group input:focus,.form-group select:focus,.form-group textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(196,62,62,0.1)}
+.form-group select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%239090A8' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;cursor:pointer}
+.form-group select option{background:var(--bg-card);color:var(--text-primary)}
+.form-group textarea{resize:vertical;min-height:120px}
+.form-submit-btn{width:100%;padding:15px;font-size:1rem;font-weight:700;font-family:var(--font-head)}
+.form-success{display:none;background:#0D1B12;border:1px solid #1E3D28;border-radius:10px;padding:20px;text-align:center;color:#A7F3D0;margin-top:16px;font-weight:600}
+.calendly-note{margin-top:20px;text-align:center;color:var(--text-muted);font-size:0.85rem}
+.calendly-note a{color:var(--accent);text-decoration:underline;text-underline-offset:3px}
+
+/* ===== FOOTER ===== */
+footer{background:var(--bg-card);border-top:1px solid var(--border);padding:72px 0 0}
+.footer-inner{display:grid;grid-template-columns:2fr 1fr 1fr 1fr 1fr;gap:48px;margin-bottom:60px}
+.footer-brand .nav-logo{font-size:1.5rem;margin-bottom:14px;display:block}
+.footer-brand p{color:var(--text-muted);font-size:0.875rem;line-height:1.7;max-width:260px;margin-bottom:20px}
+.footer-col h4{font-family:var(--font-head);font-weight:700;font-size:0.9rem;color:var(--text-primary);margin-bottom:18px;letter-spacing:0.04em}
+.footer-col ul{display:flex;flex-direction:column;gap:10px}
+.footer-col ul li a{color:var(--text-muted);font-size:0.85rem;transition:var(--transition)}
+.footer-col ul li a:hover{color:var(--text-primary)}
+.footer-social{display:flex;flex-direction:column;gap:10px}
+.social-link{display:flex;align-items:center;gap:10px;color:var(--text-muted);font-size:0.85rem;transition:var(--transition)}
+.social-link:hover{color:var(--text-primary)}
+.social-icon{width:32px;height:32px;background:var(--bg-surface);border:1px solid var(--border);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:0.9rem;transition:var(--transition)}
+.social-link:hover .social-icon{border-color:var(--accent);color:var(--accent)}
+.footer-bottom{border-top:1px solid var(--border);padding:24px 0;display:flex;align-items:center;justify-content:space-between}
+.footer-bottom p{color:var(--text-muted);font-size:0.8rem}
+.footer-avail{color:var(--text-muted);font-size:0.8rem;display:flex;align-items:center;gap:8px}
+.footer-avail::before{content:'';display:inline-block;width:7px;height:7px;background:#22AA4A;border-radius:50%}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:1024px){
+  .hero-inner{grid-template-columns:1fr;gap:48px}
+  .hero-stats{grid-template-columns:repeat(2,1fr)}
+  .services-grid{grid-template-columns:repeat(2,1fr)}
+  .ai-grid{grid-template-columns:repeat(2,1fr)}
+  .industries-grid{grid-template-columns:repeat(2,1fr)}
+  .portfolio-grid{grid-template-columns:repeat(2,1fr)}
+  .blog-grid{grid-template-columns:repeat(2,1fr)}
+  .about-inner{grid-template-columns:1fr;gap:48px}
+  .footer-inner{grid-template-columns:1fr 1fr;gap:36px}
+  .steps-grid{grid-template-columns:1fr 1fr;gap:32px}
+  .steps-grid::before{display:none}
+  .contact-inner{grid-template-columns:1fr;gap:48px}
+  .why-grid{grid-template-columns:1fr}
+}
+@media(max-width:768px){
+  section{padding:72px 0}
+  .nav-links,.nav-cta{display:none}
+  .hamburger{display:flex}
+  .hero-stats{grid-template-columns:repeat(2,1fr)}
+  .services-grid{grid-template-columns:1fr}
+  .ai-grid{grid-template-columns:1fr 1fr}
+  .industries-grid{grid-template-columns:1fr 1fr}
+  .portfolio-grid{grid-template-columns:1fr}
+  .blog-grid{grid-template-columns:1fr}
+  .footer-inner{grid-template-columns:1fr 1fr}
+  .form-row{grid-template-columns:1fr}
+  .testi-card{min-width:300px}
+  .ai-multiplier{flex-direction:column;text-align:center}
+  .ai-mult-text{text-align:center}
+}
+@media(max-width:480px){
+  .hero-stats{grid-template-columns:1fr 1fr}
+  .ai-grid{grid-template-columns:1fr}
+  .industries-grid{grid-template-columns:1fr}
+  .footer-inner{grid-template-columns:1fr}
+  .about-values{grid-template-columns:1fr}
+  .hero-actions{flex-direction:column}
+}
+</style>
+</head>
+<body>
+
+<!-- ===== NAVBAR ===== -->
+<nav id="navbar">
+  <div class="container">
+    <div class="nav-inner">
+      <a href="#hero" class="nav-logo">Jupiter<span>Tech</span></a>
+      <ul class="nav-links">
+        <li><a href="#hero" class="active">Home</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#ai-powered">AI-Powered</a></li>
+        <li><a href="#industries">Industries</a></li>
+        <li><a href="#portfolio">Portfolio</a></li>
+        <li><a href="#blog">Blog</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <div class="nav-cta">
+        <a href="[UPDATE: YOUR CALENDLY LINK]" target="_blank" class="btn btn-primary btn-sm">Book a Call</a>
+      </div>
+      <button class="hamburger" id="hamburgerBtn" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- Mobile Menu -->
+<div class="mobile-menu" id="mobileMenu">
+  <button class="mobile-close" id="mobileClose">&times;</button>
+  <a href="#hero" class="mobile-nav-link">Home</a>
+  <a href="#services" class="mobile-nav-link">Services</a>
+  <a href="#ai-powered" class="mobile-nav-link">AI-Powered</a>
+  <a href="#industries" class="mobile-nav-link">Industries</a>
+  <a href="#portfolio" class="mobile-nav-link">Portfolio</a>
+  <a href="#blog" class="mobile-nav-link">Blog</a>
+  <a href="#contact" class="mobile-nav-link">Contact</a>
+  <a href="[UPDATE: YOUR CALENDLY LINK]" target="_blank" class="btn btn-primary">Book a Call</a>
+</div>
+
+<!-- ===== HERO ===== -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="container">
+    <div class="hero-inner">
+      <div class="hero-content fade-in-left">
+        <div class="hero-badge">
+          <span class="pulse-dot"></span>
+          AI-Powered Engineering Partner
+        </div>
+        <h1 class="hero-title">We Build <span class="gradient-text">Production-Grade Software</span> That Powers Your Business</h1>
+        <p class="hero-sub">Jupiter Tech is a full-service software engineering company. We design, build, and scale web applications, APIs, cloud infrastructure, and quality-assured products for startups and enterprises worldwide. We leverage AI to deliver 5x faster without compromising quality.</p>
+        <div class="hero-actions">
+          <a href="#contact" class="btn btn-primary">Start Your Project →</a>
+          <a href="[UPDATE: YOUR CALENDLY LINK]" target="_blank" class="btn btn-outline">Book a Free Call</a>
+        </div>
+        <div class="avail-badge">
+          <span class="avail-dot"></span>
+          Currently available for remote projects
+        </div>
+      </div>
+      <div class="hero-terminal-wrap fade-in-right">
+        <div class="hero-terminal">
+          <div class="terminal-header">
+            <div class="dot dot-red"></div>
+            <div class="dot dot-yellow"></div>
+            <div class="dot dot-green"></div>
+            <span>jupiter-tech.js</span>
+          </div>
+          <div class="terminal-body" id="terminalBody">
+            <span class="term-comment">// Jupiter Tech — Engineering Profile</span><br>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="hero-stats fade-in">
+      <div class="hero-stat">
+        <div class="hero-stat-num">45+</div>
+        <div class="hero-stat-label">Enterprise Projects Delivered</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-num">10+</div>
+        <div class="hero-stat-label">Years Engineering Experience</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-num">5x</div>
+        <div class="hero-stat-label">Faster Delivery with AI</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-num">99.9%</div>
+        <div class="hero-stat-label">Production Uptime</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== TRUSTED BY ===== -->
+<section id="trusted">
+  <div class="container">
+    <div class="trusted-label">Trusted Across Industries</div>
+    <div class="trusted-list">
+      <span>Healthcare</span>
+      <span>Fintech</span>
+      <span>E-Commerce</span>
+      <span>Real Estate</span>
+      <span>Logistics</span>
+      <span>Enterprise</span>
+      <span>Geospatial</span>
+      <span>Food Delivery</span>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SERVICES ===== -->
+<section id="services">
+  <div class="container">
+    <div class="services-header fade-in">
+      <div class="section-label">What We Do</div>
+      <h2 class="section-title">Engineering Services That Scale<br>With Your Ambitions</h2>
+      <p class="section-desc">From backend architecture to frontend development, cloud deployment to quality assurance — we deliver end-to-end engineering solutions.</p>
+    </div>
+    <div class="services-grid">
+      <div class="service-card fade-in">
+        <span class="service-icon">⚡</span>
+        <h3>Backend Engineering</h3>
+        <p>High-throughput RESTful and GraphQL APIs, microservices architecture, real-time systems, and server-side logic. Built for scale, optimized for performance.</p>
+      </div>
+      <div class="service-card fade-in">
+        <span class="service-icon">🎨</span>
+        <h3>Frontend Development</h3>
+        <p>Responsive, high-performance web applications using React, Angular, Next.js, and Vue.js. Pixel-perfect UI with seamless API integration.</p>
+      </div>
+      <div class="service-card fade-in">
+        <span class="service-icon">🏗️</span>
+        <h3>System Design & Architecture</h3>
+        <p>Microservices, event-driven systems, database modeling, and scalable infrastructure design. We architect systems that handle growth without breaking.</p>
+      </div>
+      <div class="service-card fade-in">
+        <span class="service-icon">☁️</span>
+        <h3>Cloud & DevOps</h3>
+        <p>Infrastructure management on AWS and Azure. Docker, Kubernetes, CI/CD pipelines, monitoring, and zero-downtime deployments.</p>
+      </div>
+      <div class="service-card fade-in">
+        <span class="service-icon">✅</span>
+        <h3>Quality Assurance</h3>
+        <p>Manual and automated testing, performance testing, security audits, and regression testing. We ensure every release meets production standards.</p>
+      </div>
+      <div class="service-card fade-in">
+        <span class="service-icon">🔗</span>
+        <h3>API & Integration</h3>
+        <p>Payment gateways, CRM systems, third-party APIs, authentication providers, and cross-platform data sync. Secure, reliable, and well-documented.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== AI POWERED ===== -->
+<section id="ai-powered">
+  <div class="ai-glow"></div>
+  <div class="container">
+    <div class="ai-inner fade-in">
+      <div class="section-label">🤖 AI-Augmented Engineering</div>
+      <h2 class="section-title">AI-Powered Development That<br>Delivers <span class="gradient-text">5x Faster</span></h2>
+      <p class="section-desc">We don't just build with code — we build with intelligence. Our engineers leverage cutting-edge AI tools to accelerate every phase of development.</p>
+    </div>
+    <div class="ai-grid">
+      <div class="ai-card fade-in">
+        <span class="ai-card-icon">⚙️</span>
+        <h3>Rapid Prototyping</h3>
+        <p>AI-assisted code generation cuts prototyping from weeks to days.</p>
+      </div>
+      <div class="ai-card fade-in">
+        <span class="ai-card-icon">🔍</span>
+        <h3>Intelligent Debugging</h3>
+        <p>AI identifies root causes instantly across complex distributed systems.</p>
+      </div>
+      <div class="ai-card fade-in">
+        <span class="ai-card-icon">📐</span>
+        <h3>Architecture Evaluation</h3>
+        <p>AI analyzes trade-offs and suggests optimal design patterns.</p>
+      </div>
+      <div class="ai-card fade-in">
+        <span class="ai-card-icon">📝</span>
+        <h3>Auto Documentation</h3>
+        <p>Technical documentation generated automatically, always up-to-date.</p>
+      </div>
+    </div>
+    <div style="text-align:center" class="fade-in">
+      <div class="ai-multiplier">
+        <div class="ai-mult-num">5x</div>
+        <div class="ai-mult-text">
+          <strong>Faster Delivery</strong>
+          <span>Same quality. Less time. Lower cost.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== HOW WE WORK ===== -->
+<section id="how-we-work">
+  <div class="container">
+    <div class="steps-header fade-in">
+      <h2 class="section-title">From Idea to Production in 4 Steps</h2>
+    </div>
+    <div class="steps-grid">
+      <div class="step-item fade-in">
+        <div class="step-num">1</div>
+        <div class="step-title">Discovery</div>
+        <p class="step-desc">Understand your system, goals and pain points through focused conversations.</p>
+      </div>
+      <div class="step-item fade-in">
+        <div class="step-num">2</div>
+        <div class="step-title">Architecture</div>
+        <p class="step-desc">Design the right solution before writing a line of code. Documented and reviewed.</p>
+      </div>
+      <div class="step-item fade-in">
+        <div class="step-num">3</div>
+        <div class="step-title">Build & Ship</div>
+        <p class="step-desc">Clean, tested code with weekly updates. AI-augmented velocity. CI/CD pipelines.</p>
+      </div>
+      <div class="step-item fade-in">
+        <div class="step-num">4</div>
+        <div class="step-title">Support</div>
+        <p class="step-desc">Production monitoring, performance optimization, and 30 days post-delivery support included.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== INDUSTRIES ===== -->
+<section id="industries">
+  <div class="container">
+    <div class="industries-header fade-in">
+      <div class="section-label">Industries</div>
+      <h2 class="section-title">Trusted Across Diverse<br>Enterprise Domains</h2>
+    </div>
+    <div class="industries-grid">
+      <div class="industry-card fade-in">
+        <span class="industry-icon">🏥</span>
+        <h3>Healthcare</h3>
+        <p>Patient management, clinical workflows, and secure health data platforms.</p>
+      </div>
+      <div class="industry-card fade-in">
+        <span class="industry-icon">💳</span>
+        <h3>Fintech</h3>
+        <p>Payment processing, secure transactions, and financial data platforms.</p>
+      </div>
+      <div class="industry-card fade-in">
+        <span class="industry-icon">🛒</span>
+        <h3>E-Commerce</h3>
+        <p>Order management, inventory systems, and conversion-optimized storefronts.</p>
+      </div>
+      <div class="industry-card fade-in">
+        <span class="industry-icon">🗺️</span>
+        <h3>Geospatial</h3>
+        <p>High-volume spatial data, map rendering, and location intelligence systems.</p>
+      </div>
+      <div class="industry-card fade-in">
+        <span class="industry-icon">🏢</span>
+        <h3>Real Estate</h3>
+        <p>Property platforms, CRM integrations, and listing management systems.</p>
+      </div>
+      <div class="industry-card fade-in">
+        <span class="industry-icon">🚗</span>
+        <h3>Transportation</h3>
+        <p>Fleet tracking, routing optimization, and driver management platforms.</p>
+      </div>
+      <div class="industry-card fade-in">
+        <span class="industry-icon">🏭</span>
+        <h3>Enterprise ERP</h3>
+        <p>Multi-tenant ERP systems, RBAC, and complex business logic automation.</p>
+      </div>
+      <div class="industry-card fade-in">
+        <span class="industry-icon">🍔</span>
+        <h3>Food Delivery</h3>
+        <p>Real-time order tracking, payment APIs, and delivery routing systems.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== TECH STACK ===== -->
+<section id="tech-stack">
+  <div class="container">
+    <div class="tech-header fade-in">
+      <div class="section-label">Tech Stack</div>
+      <h2 class="section-title">Our Technology Stack</h2>
+    </div>
+
+    <div class="tech-category fade-in">
+      <div class="tech-cat-label">Backend</div>
+      <div class="tech-row">
+        <div class="tech-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg" alt="Node.js" loading="lazy"><span>Node.js</span></div>
+        <div class="tech-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nestjs/nestjs-original.svg" alt="NestJS" loading="lazy"><span>NestJS</span></div>
+        <div class="tech-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/express/express-original.svg" alt="Express" loading="lazy" style="filter:invert(0.8)"><span>Express</span></div>
+        <div class="tech-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/typescript/typescript-original.svg" alt="TypeScript" loading="lazy"><span>TypeScript</span></div>
+        <div class="tech-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg" alt="JavaScript" loading="lazy"><span>JavaScript</span></div>
+        <div class="tech-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" alt="Python" loading="lazy"><span>Python</span></div>
+        <div class="tech-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/graphql/graphql-plain.svg" alt="GraphQL" loading="lazy"><span>GraphQL</span></div>
+      </div>
+    </div>
+
+    <div class="tech-category fade-in">
+      <div class="tech-cat-label">Frontend</div>
+      <div class="tech-row">
+        <div class="tech-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg" alt="React" loading="lazy"><span>React</span></div>
+        <div class="tech-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/angularjs/angularjs-original.svg" alt="Angular" loading="lazy"><span>Angular</span></div>
+        <div class="tech-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nextjs/nextjs-original.svg" alt="Next.js" loading="lazy" style="filter:invert(0.85)"><span>Next.js</span></div>
+        <div class="tech-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vuejs/vuejs-original.svg" alt="Vue.js" loading="lazy"><span>Vue.js</span></div>
+        <div class="tech-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg" alt="HTML5" loading="lazy"><span>HTML5</span></div>
+        <div class="tech-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg" alt="CSS3" loading="lazy"><span>CSS3</span></div>
+        <div class="tech-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/tailwindcss/tailwindcss-original.svg" alt="Tailwind" loading="lazy"><span>Tailwind</span></div>
+      </div>
+    </div>
+
+    <div class="tech-category fade-in">
+      <div class="tech-cat-label">Database</div>
+      <div class="tech-row">
+        <div class="tech-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postgresql/postgresql-original.svg" alt="PostgreSQL" loading="lazy"><span>PostgreSQL</span></div>
+        <div class="tech-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mongodb/mongodb-original.svg" alt="MongoDB" loading="lazy"><span>MongoDB</span></div>
+        <div class="tech-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/redis/redis-original.svg" alt="Redis" loading="lazy"><span>Redis</span></div>
+        <div class="tech-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg" alt="MySQL" loading="lazy"><span>MySQL</span></div>
+        <div class="tech-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/firebase/firebase-plain.svg" alt="Firebase" loading="lazy"><span>Firebase</span></div>
+        <div class="tech-item"><div class="tech-icon-fallback">☁️</div><span>DynamoDB</span></div>
+      </div>
+    </div>
+
+    <div class="tech-category fade-in">
+      <div class="tech-cat-label">DevOps & Cloud</div>
+      <div class="tech-row">
+        <div class="tech-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/amazonwebservices/amazonwebservices-plain-wordmark.svg" alt="AWS" loading="lazy"><span>AWS</span></div>
+        <div class="tech-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/azure/azure-original.svg" alt="Azure" loading="lazy"><span>Azure</span></div>
+        <div class="tech-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/docker/docker-original.svg" alt="Docker" loading="lazy"><span>Docker</span></div>
+        <div class="tech-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/kubernetes/kubernetes-plain.svg" alt="Kubernetes" loading="lazy"><span>Kubernetes</span></div>
+        <div class="tech-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg" alt="GitHub Actions" loading="lazy" style="filter:invert(0.85)"><span>GitHub Actions</span></div>
+        <div class="tech-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/jenkins/jenkins-original.svg" alt="Jenkins" loading="lazy"><span>Jenkins</span></div>
+        <div class="tech-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nginx/nginx-original.svg" alt="Nginx" loading="lazy"><span>Nginx</span></div>
+        <div class="tech-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/linux/linux-original.svg" alt="Linux" loading="lazy"><span>Linux</span></div>
+        <div class="tech-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg" alt="Git" loading="lazy"><span>Git</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== ABOUT ===== -->
+<section id="about">
+  <div class="container">
+    <div class="about-inner">
+      <div class="about-left fade-in-left">
+        <span class="about-label">About Jupiter Tech</span>
+        <h2 class="about-title">We Are Not An Agency.<br><span class="gradient-text">We Are The Engineers.</span></h2>
+        <p class="about-text">With 10+ years of combined engineering experience, we've built systems that handle high-volume traffic, led engineering teams, and architected platforms used by clients in the USA, UK, and Europe. You work directly with the engineers — no middlemen, no account managers, no handoffs.</p>
+        <div class="about-values">
+          <div class="value-card"><span class="value-icon">✦</span><span>Clean Code</span></div>
+          <div class="value-card"><span class="value-icon">💬</span><span>Clear Communication</span></div>
+          <div class="value-card"><span class="value-icon">⏱️</span><span>On-Time Delivery</span></div>
+          <div class="value-card"><span class="value-icon">🔭</span><span>Long-Term Thinking</span></div>
+        </div>
+      </div>
+      <div class="about-right fade-in-right">
+        <div class="about-founder-card">
+          <div class="founder-avatar">YT</div>
+          <div class="founder-name">Yash Trivedi</div>
+          <div class="founder-role">Founder & Senior Software Engineer</div>
+          <p class="founder-bio">8.5+ years building production systems for enterprises and startups across healthcare, fintech, e-commerce, and geospatial domains. Specializing in Node.js, TypeScript, cloud architecture, and AI-augmented engineering.</p>
+          <div class="founder-meta">
+            <span class="meta-tag">📍 Ahmedabad, India</span>
+            <span class="meta-tag">🌍 USA · UK · Europe</span>
+            <span class="meta-tag">⚡ 8.5+ Years</span>
+            <span class="meta-tag">🤖 AI-Augmented</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== WHY US ===== -->
+<section id="why-us">
+  <div class="container">
+    <div class="why-header fade-in">
+      <div class="section-label">Why Jupiter Tech</div>
+      <h2 class="section-title">Why Engineering Teams<br>Choose Us</h2>
+    </div>
+    <div class="why-grid">
+      <div class="why-card fade-in">
+        <div class="why-num">01</div>
+        <div>
+          <h3>End-to-End Ownership</h3>
+          <p>We take your business problem, design the architecture, build it, deploy it, and monitor it. No hand-holding needed.</p>
+        </div>
+      </div>
+      <div class="why-card fade-in">
+        <div class="why-num">02</div>
+        <div>
+          <h3>AI-Augmented Speed</h3>
+          <p>Every engineer uses AI tools to deliver 5x faster. Senior-quality work at startup speed.</p>
+        </div>
+      </div>
+      <div class="why-card fade-in">
+        <div class="why-num">03</div>
+        <div>
+          <h3>Production-First Mindset</h3>
+          <p>Error handling, monitoring, backups, zero-downtime deployments — built in from day one.</p>
+        </div>
+      </div>
+      <div class="why-card fade-in">
+        <div class="why-num">04</div>
+        <div>
+          <h3>Transparent Communication</h3>
+          <p>Weekly updates, documented decisions, direct access to the engineering team.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PORTFOLIO ===== -->
+<section id="portfolio">
+  <div class="container">
+    <div class="portfolio-header fade-in">
+      <div class="section-label">Portfolio</div>
+      <h2 class="section-title">Projects That Prove<br>Our Engineering</h2>
+    </div>
+    <div class="portfolio-grid">
+      <div class="proj-card fade-in">
+        <div class="proj-thumb thumb-1">🗺️</div>
+        <div class="proj-body">
+          <h3 class="proj-title">Geospatial Data Platform</h3>
+          <p class="proj-desc">High-volume GeoJSON processing with Mapbox Vector Tiles API, real-time map rendering at scale.</p>
+          <div class="proj-tags">
+            <span class="proj-tag">PostgreSQL</span><span class="proj-tag">Node.js</span><span class="proj-tag">MVT API</span><span class="proj-tag">Redis</span>
+          </div>
+        </div>
+      </div>
+      <div class="proj-card fade-in">
+        <div class="proj-thumb thumb-2">🏥</div>
+        <div class="proj-body">
+          <h3 class="proj-title">Healthcare OPD Software</h3>
+          <p class="proj-desc">Patient management, appointment scheduling, clinical workflows with secure data handling.</p>
+          <div class="proj-tags">
+            <span class="proj-tag">NestJS</span><span class="proj-tag">PostgreSQL</span><span class="proj-tag">JWT</span><span class="proj-tag">AWS</span>
+          </div>
+        </div>
+      </div>
+      <div class="proj-card fade-in">
+        <div class="proj-thumb thumb-3">🏢</div>
+        <div class="proj-body">
+          <h3 class="proj-title">Enterprise ERP System</h3>
+          <p class="proj-desc">Multi-tenant ERP with complex business logic, role-based access, financial modules.</p>
+          <div class="proj-tags">
+            <span class="proj-tag">Node.js</span><span class="proj-tag">MongoDB</span><span class="proj-tag">RBAC</span><span class="proj-tag">Azure</span>
+          </div>
+        </div>
+      </div>
+      <div class="proj-card fade-in">
+        <div class="proj-thumb thumb-4">🛒</div>
+        <div class="proj-body">
+          <h3 class="proj-title">E-Commerce Platform</h3>
+          <p class="proj-desc">Order management, Stripe payment integration, inventory tracking system.</p>
+          <div class="proj-tags">
+            <span class="proj-tag">TypeScript</span><span class="proj-tag">Stripe</span><span class="proj-tag">PostgreSQL</span><span class="proj-tag">Docker</span>
+          </div>
+        </div>
+      </div>
+      <div class="proj-card fade-in">
+        <div class="proj-thumb thumb-5">🍔</div>
+        <div class="proj-body">
+          <h3 class="proj-title">Food Delivery Application</h3>
+          <p class="proj-desc">Real-time order tracking, delivery routing, driver management, payment APIs.</p>
+          <div class="proj-tags">
+            <span class="proj-tag">WebSockets</span><span class="proj-tag">Node.js</span><span class="proj-tag">MongoDB</span><span class="proj-tag">Redis</span>
+          </div>
+        </div>
+      </div>
+      <div class="proj-card fade-in">
+        <div class="proj-thumb thumb-6">💰</div>
+        <div class="proj-body">
+          <h3 class="proj-title">Crowdfunding Platform</h3>
+          <p class="proj-desc">Financial transactions, secure payment processing, campaign lifecycle management.</p>
+          <div class="proj-tags">
+            <span class="proj-tag">NestJS</span><span class="proj-tag">Stripe</span><span class="proj-tag">PostgreSQL</span><span class="proj-tag">AWS</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p class="portfolio-note fade-in">More work available under NDA — <a href="[UPDATE: YOUR CALENDLY LINK]" target="_blank">happy to discuss on a call</a></p>
+  </div>
+</section>
+
+<!-- ===== TESTIMONIALS ===== -->
+<section id="testimonials">
+  <div class="container-wide">
+    <div class="testi-header fade-in">
+      <div class="section-label">Client Reviews</div>
+      <h2 class="section-title">What Our Clients Say</h2>
+    </div>
+    <div class="testi-scroll fade-in">
+      <div class="testi-card">
+        <div class="stars">★★★★★</div>
+        <p class="testi-quote">"Jupiter Tech delivered our entire backend in half the expected timeline. Their AI-powered workflow gave us senior-quality architecture at startup speed."</p>
+        <div class="testi-author">
+          <div class="testi-avatar">JR</div>
+          <div><div class="testi-name">James Richardson</div><div class="testi-meta">CTO, HealthTech Startup · USA</div></div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="stars">★★★★★</div>
+        <p class="testi-quote">"We needed someone who could own the backend end-to-end. They delivered reliability and peace of mind."</p>
+        <div class="testi-author">
+          <div class="testi-avatar">SK</div>
+          <div><div class="testi-name">Sarah Klein</div><div class="testi-meta">Product Lead, E-Commerce · UK</div></div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="stars">★★★★★</div>
+        <p class="testi-quote">"The geospatial platform handles massive data volumes smoothly. Database optimization alone saved us thousands."</p>
+        <div class="testi-author">
+          <div class="testi-avatar">MP</div>
+          <div><div class="testi-name">Michael Peters</div><div class="testi-meta">VP Engineering, GeoTech · Germany</div></div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="stars">★★★★★</div>
+        <p class="testi-quote">"Clean code, excellent documentation, and they actually met every deadline. Rare combination."</p>
+        <div class="testi-author">
+          <div class="testi-avatar">DC</div>
+          <div><div class="testi-name">David Chen</div><div class="testi-meta">Founder, SaaS Startup · Canada</div></div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="stars">★★★★<span style="opacity:0.3">★</span></div>
+        <p class="testi-quote">"Solid backend work. Communication was great. Only minor delays on one sprint but they caught up quickly."</p>
+        <div class="testi-author">
+          <div class="testi-avatar">EL</div>
+          <div><div class="testi-name">Emma Lindqvist</div><div class="testi-meta">CTO, Fintech · Sweden</div></div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="stars">★★★★★</div>
+        <p class="testi-quote">"Their system design skills saved us from a costly architectural mistake. Worth every penny."</p>
+        <div class="testi-author">
+          <div class="testi-avatar">RH</div>
+          <div><div class="testi-name">Robert Hayes</div><div class="testi-meta">Engineering Director, Enterprise · USA</div></div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="stars">★★★★★</div>
+        <p class="testi-quote">"Migrated our legacy Python system to Node.js without a single day of downtime. Impressive."</p>
+        <div class="testi-author">
+          <div class="testi-avatar">AM</div>
+          <div><div class="testi-name">Anna Mueller</div><div class="testi-meta">Tech Lead, SaaS Platform · Germany</div></div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="stars">★★★★★</div>
+        <p class="testi-quote">"Fast, reliable, no drama. Exactly what we needed for our MVP launch."</p>
+        <div class="testi-author">
+          <div class="testi-avatar">TW</div>
+          <div><div class="testi-name">Tom Walsh</div><div class="testi-meta">Founder, Marketplace · UK</div></div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="stars">★★★★<span style="opacity:0.3">★</span></div>
+        <p class="testi-quote">"Good work overall. They ramped up quickly and integrated well with our existing team."</p>
+        <div class="testi-author">
+          <div class="testi-avatar">LP</div>
+          <div><div class="testi-name">Lisa Park</div><div class="testi-meta">VP Product, Healthcare · USA</div></div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="stars">★★★★★</div>
+        <p class="testi-quote">"The API they built handles 10x more traffic than our previous system. Performance optimization is their strength."</p>
+        <div class="testi-author">
+          <div class="testi-avatar">MR</div>
+          <div><div class="testi-name">Marco Rossi</div><div class="testi-meta">CTO, Logistics · Netherlands</div></div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="stars">★★★★★</div>
+        <p class="testi-quote">"Brought real engineering discipline to our project. Code reviews, documentation, testing — everything was production-grade."</p>
+        <div class="testi-author">
+          <div class="testi-avatar">KO</div>
+          <div><div class="testi-name">Karen O'Brien</div><div class="testi-meta">Engineering Manager, Fintech · Australia</div></div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="stars">★★★★★</div>
+        <p class="testi-quote">"We've worked with many agencies. Jupiter Tech is the first one where we felt the engineers actually cared about our product."</p>
+        <div class="testi-author">
+          <div class="testi-avatar">HJ</div>
+          <div><div class="testi-name">Henrik Johansson</div><div class="testi-meta">CEO, PropTech · Sweden</div></div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="stars">★★★★<span style="opacity:0.3">★</span></div>
+        <p class="testi-quote">"Delivered exactly what was scoped. Would have liked more proactive suggestions but the execution was solid."</p>
+        <div class="testi-author">
+          <div class="testi-avatar">RG</div>
+          <div><div class="testi-name">Rachel Green</div><div class="testi-meta">Product Manager, E-Commerce · USA</div></div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="stars">★★★★★</div>
+        <p class="testi-quote">"Their AI-augmented workflow is real — we got a 3-month roadmap delivered in 6 weeks."</p>
+        <div class="testi-author">
+          <div class="testi-avatar">NC</div>
+          <div><div class="testi-name">Niall Cooper</div><div class="testi-meta">CTO, EdTech · UK</div></div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="stars">★★★★★</div>
+        <p class="testi-quote">"Best backend team we've worked with. Period."</p>
+        <div class="testi-author">
+          <div class="testi-avatar">DF</div>
+          <div><div class="testi-name">Daniel Fuchs</div><div class="testi-meta">Founder, FinTech · Germany</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== BLOG ===== -->
+<section id="blog">
+  <div class="container">
+    <div class="blog-header fade-in">
+      <div class="section-label">Engineering Insights</div>
+      <h2 class="section-title">Engineering Insights</h2>
+      <p class="section-desc" style="margin:0 auto">Technical deep-dives from our engineering team</p>
+    </div>
+    <div class="blog-grid">
+      <div class="blog-card fade-in">
+        <span class="blog-tag">Performance</span>
+        <h3 class="blog-title">How We Reduced API Response Time by 60% Using Node.js Clustering and Redis Caching</h3>
+        <p class="blog-excerpt">Real numbers, real architecture decisions from a production system.</p>
+        <a href="[UPDATE: LINK TO MEDIUM/DEV.TO ARTICLE]" target="_blank" class="blog-link">Read Article →</a>
+      </div>
+      <div class="blog-card fade-in">
+        <span class="blog-tag">Architecture</span>
+        <h3 class="blog-title">Microservices vs Monolith — When to Split and When Not To</h3>
+        <p class="blog-excerpt">A practical guide based on 45+ projects across different scales.</p>
+        <a href="[UPDATE: LINK TO MEDIUM/DEV.TO ARTICLE]" target="_blank" class="blog-link">Read Article →</a>
+      </div>
+      <div class="blog-card fade-in">
+        <span class="blog-tag">AI Engineering</span>
+        <h3 class="blog-title">How AI Tools Changed Our Engineering Workflow — Real Numbers After 12 Months</h3>
+        <p class="blog-excerpt">Measuring the actual productivity impact of ChatGPT, Claude, and Copilot.</p>
+        <a href="[UPDATE: LINK TO MEDIUM/DEV.TO ARTICLE]" target="_blank" class="blog-link">Read Article →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CTA SECTION ===== -->
+<section id="cta-section">
+  <div class="cta-glow"></div>
+  <div class="container">
+    <div class="cta-inner fade-in">
+      <div class="section-label" style="margin:0 auto 20px">Get Started</div>
+      <h2 class="section-title">Ready to Scale Your Engineering?</h2>
+      <p>Whether you're building from scratch or modernizing legacy systems — we're ready to engineer your next breakthrough.</p>
+      <div class="cta-actions">
+        <a href="#contact" class="btn btn-primary">Start Your Project →</a>
+        <a href="[UPDATE: YOUR CALENDLY LINK]" target="_blank" class="btn btn-outline">Book a Free Call</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CONTACT ===== -->
+<section id="contact">
+  <div class="container">
+    <div class="contact-inner">
+      <div class="contact-info fade-in-left">
+        <div class="section-label">Contact</div>
+        <h2 class="section-title">Get in Touch</h2>
+        <p>Ready to start your project or have questions? We'd love to hear from you. Reach out and we'll get back to you quickly.</p>
+        <div class="contact-details">
+          <div class="contact-item">
+            <div class="contact-icon">📧</div>
+            <div>
+              <div class="contact-item-label">Email</div>
+              <div class="contact-item-val"><a href="mailto:hello@jupitertech.dev">hello@jupitertech.dev</a></div>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon">📱</div>
+            <div>
+              <div class="contact-item-label">Phone / WhatsApp</div>
+              <div class="contact-item-val"><a href="tel:+919974866184">+91 99748 66184</a></div>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon">📍</div>
+            <div>
+              <div class="contact-item-label">Location</div>
+              <div class="contact-item-val">Ahmedabad, India<br><span style="color:var(--text-muted);font-size:0.85rem">Serving clients globally — USA, UK, Europe</span></div>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon">⏰</div>
+            <div>
+              <div class="contact-item-label">Working Hours</div>
+              <div class="contact-item-val">Mon–Fri, 9AM–7PM IST<br><span style="color:var(--text-muted);font-size:0.85rem">Flexible for US/UK/EU time zones</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="response-note">
+          ⚡ We typically respond within 24 hours
+        </div>
+      </div>
+      <div class="contact-form-side fade-in-right">
+        <div class="contact-form-wrap">
+          <form id="contactForm" novalidate>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="fname">Name *</label>
+                <input type="text" id="fname" name="name" placeholder="Your name" required>
+              </div>
+              <div class="form-group">
+                <label for="femail">Email *</label>
+                <input type="email" id="femail" name="email" placeholder="your@email.com" required>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="fcompany">Company</label>
+              <input type="text" id="fcompany" name="company" placeholder="Your company (optional)">
+            </div>
+            <div class="form-group">
+              <label for="fservice">Service *</label>
+              <select id="fservice" name="service" required>
+                <option value="" disabled selected>Select a service</option>
+                <option>Backend Engineering</option>
+                <option>Frontend Development</option>
+                <option>System Design & Architecture</option>
+                <option>Cloud & DevOps</option>
+                <option>Quality Assurance</option>
+                <option>API & Integration</option>
+                <option>AI-Powered Development</option>
+                <option>Other</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="fmessage">Message *</label>
+              <textarea id="fmessage" name="message" placeholder="Tell us about your project..." required></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary form-submit-btn">Send Message →</button>
+          </form>
+          <div class="form-success" id="formSuccess">
+            ✅ Thanks! We'll get back to you within 24 hours.
+          </div>
+          <p class="calendly-note">Prefer a call? <a href="[UPDATE: YOUR CALENDLY LINK]" target="_blank">Book a free 30-min intro call →</a></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  <div class="container">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <span class="nav-logo">Jupiter<span>Tech</span></span>
+        <p>AI-powered software engineering for startups and enterprises worldwide. Built by engineers, for builders.</p>
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <a href="[UPDATE: YOUR GITHUB URL]" target="_blank" class="meta-tag" style="display:inline-flex;align-items:center;gap:6px;text-decoration:none;color:var(--text-muted)">GitHub</a>
+          <a href="[UPDATE: YOUR LINKEDIN URL]" target="_blank" class="meta-tag" style="display:inline-flex;align-items:center;gap:6px;text-decoration:none;color:var(--text-muted)">LinkedIn</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Services</h4>
+        <ul>
+          <li><a href="#services">Backend Engineering</a></li>
+          <li><a href="#services">Frontend Development</a></li>
+          <li><a href="#services">System Design</a></li>
+          <li><a href="#services">Cloud & DevOps</a></li>
+          <li><a href="#services">Quality Assurance</a></li>
+          <li><a href="#services">API & Integration</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Industries</h4>
+        <ul>
+          <li><a href="#industries">Healthcare</a></li>
+          <li><a href="#industries">Fintech</a></li>
+          <li><a href="#industries">E-Commerce</a></li>
+          <li><a href="#industries">Geospatial</a></li>
+          <li><a href="#industries">Real Estate</a></li>
+          <li><a href="#industries">Food Delivery</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="#about">About</a></li>
+          <li><a href="#portfolio">Portfolio</a></li>
+          <li><a href="#blog">Blog</a></li>
+          <li><a href="#contact">Contact</a></li>
+          <li><a href="#why-us">Why Us</a></li>
+          <li><a href="#how-we-work">How We Work</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Connect</h4>
+        <div class="footer-social">
+          <a href="[UPDATE: YOUR GITHUB URL]" target="_blank" class="social-link">
+            <span class="social-icon">⌨</span> GitHub
+          </a>
+          <a href="[UPDATE: YOUR LINKEDIN URL]" target="_blank" class="social-link">
+            <span class="social-icon">in</span> LinkedIn
+          </a>
+          <a href="mailto:hello@jupitertech.dev" class="social-link">
+            <span class="social-icon">@</span> Email
+          </a>
+          <a href="[UPDATE: YOUR CALENDLY LINK]" target="_blank" class="social-link">
+            <span class="social-icon">📅</span> Schedule Call
+          </a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 Jupiter Tech. All rights reserved.</p>
+      <div class="footer-avail">Available for remote work globally</div>
+    </div>
+  </div>
+</footer>
+
+<!-- ===== JAVASCRIPT ===== -->
+<script>
+(function() {
+  'use strict';
+
+  // ===== NAVBAR: scroll solid + active link =====
+  const navbar = document.getElementById('navbar');
+  const navLinks = document.querySelectorAll('.nav-links a');
+  const sections = document.querySelectorAll('section[id]');
+
+  function onScroll() {
+    if (window.scrollY > 60) {
+      navbar.classList.add('scrolled');
+    } else {
+      navbar.classList.remove('scrolled');
+    }
+
+    let current = '';
+    sections.forEach(sec => {
+      const top = sec.offsetTop - 100;
+      if (window.scrollY >= top) current = sec.id;
+    });
+    navLinks.forEach(a => {
+      a.classList.remove('active');
+      if (a.getAttribute('href') === '#' + current) a.classList.add('active');
+    });
+  }
+
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  // ===== HAMBURGER MENU =====
+  const hamburgerBtn = document.getElementById('hamburgerBtn');
+  const mobileMenu = document.getElementById('mobileMenu');
+  const mobileClose = document.getElementById('mobileClose');
+  const mobileLinks = document.querySelectorAll('.mobile-nav-link');
+
+  function openMenu() {
+    mobileMenu.classList.add('open');
+    hamburgerBtn.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeMenu() {
+    mobileMenu.classList.remove('open');
+    hamburgerBtn.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  hamburgerBtn.addEventListener('click', openMenu);
+  mobileClose.addEventListener('click', closeMenu);
+  mobileLinks.forEach(link => link.addEventListener('click', closeMenu));
+
+  // ===== SCROLL FADE-IN ANIMATIONS =====
+  const fadeEls = document.querySelectorAll('.fade-in, .fade-in-left, .fade-in-right');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        const el = entry.target;
+        const siblings = Array.from(el.parentElement.children);
+        const idx = siblings.indexOf(el);
+        setTimeout(() => el.classList.add('visible'), idx * 80);
+        observer.unobserve(el);
+      }
+    });
+  }, { threshold: 0.12 });
+
+  fadeEls.forEach(el => observer.observe(el));
+
+  // ===== TERMINAL TYPING ANIMATION =====
+  const terminalBody = document.getElementById('terminalBody');
+  const code = [
+    { type: 'newline' },
+    { type: 'text', class: 'term-key', text: 'const ' },
+    { type: 'text', class: 'term-arr', text: 'jupiterTech' },
+    { type: 'text', class: '', text: ' = {' },
+    { type: 'newline' },
+    { type: 'indent' },
+    { type: 'text', class: 'term-key', text: 'founder' },
+    { type: 'text', class: '', text: ': ' },
+    { type: 'text', class: 'term-str', text: '"Yash Trivedi"' },
+    { type: 'text', class: '', text: ',' },
+    { type: 'newline' },
+    { type: 'indent' },
+    { type: 'text', class: 'term-key', text: 'stack' },
+    { type: 'text', class: '', text: ': [' },
+    { type: 'text', class: 'term-str', text: '"Node.js"' },
+    { type: 'text', class: '', text: ', ' },
+    { type: 'text', class: 'term-str', text: '"React"' },
+    { type: 'text', class: '', text: ', ' },
+    { type: 'text', class: 'term-str', text: '"AWS"' },
+    { type: 'text', class: '', text: ', ' },
+    { type: 'text', class: 'term-str', text: '"TypeScript"' },
+    { type: 'text', class: '', text: '],' },
+    { type: 'newline' },
+    { type: 'indent' },
+    { type: 'text', class: 'term-key', text: 'aiPowered' },
+    { type: 'text', class: '', text: ': ' },
+    { type: 'text', class: 'term-bool', text: 'true' },
+    { type: 'text', class: '', text: ',' },
+    { type: 'newline' },
+    { type: 'indent' },
+    { type: 'text', class: 'term-key', text: 'available' },
+    { type: 'text', class: '', text: ': ' },
+    { type: 'text', class: 'term-bool', text: 'true' },
+    { type: 'text', class: '', text: ',' },
+    { type: 'newline' },
+    { type: 'indent' },
+    { type: 'text', class: 'term-key', text: 'timezone' },
+    { type: 'text', class: '', text: ': ' },
+    { type: 'text', class: 'term-str', text: '"IST (flexible for US/UK/EU)"' },
+    { type: 'newline' },
+    { type: 'text', class: '', text: '};' },
+    { type: 'newline' },
+    { type: 'newline' },
+    { type: 'text', class: 'term-comment', text: '// → Ready to build your next product' },
+    { type: 'cursor' }
+  ];
+
+  let currentLine = document.createElement('div');
+  currentLine.style.cssText = 'white-space:pre-wrap;font-size:0.85rem;line-height:1.9';
+  terminalBody.appendChild(currentLine);
+
+  let idx = 0;
+  function typeNext() {
+    if (idx >= code.length) return;
+    const item = code[idx++];
+
+    if (item.type === 'newline') {
+      currentLine = document.createElement('div');
+      currentLine.style.cssText = 'white-space:pre-wrap;font-size:0.85rem;line-height:1.9';
+      terminalBody.appendChild(currentLine);
+    } else if (item.type === 'indent') {
+      const sp = document.createElement('span');
+      sp.textContent = '  ';
+      currentLine.appendChild(sp);
+    } else if (item.type === 'cursor') {
+      const cur = document.createElement('span');
+      cur.className = 'term-cursor';
+      currentLine.appendChild(cur);
+    } else {
+      const span = document.createElement('span');
+      if (item.class) span.className = item.class;
+      span.textContent = '';
+      currentLine.appendChild(span);
+
+      let charIdx = 0;
+      function typeChar() {
+        if (charIdx < item.text.length) {
+          span.textContent += item.text[charIdx++];
+          setTimeout(typeChar, 28 + Math.random() * 20);
+        } else {
+          setTimeout(typeNext, 40);
+        }
+      }
+      typeChar();
+      return;
+    }
+    setTimeout(typeNext, 60);
+  }
+
+  setTimeout(typeNext, 800);
+
+  // ===== CONTACT FORM =====
+  const form = document.getElementById('contactForm');
+  const formSuccess = document.getElementById('formSuccess');
+
+  form.addEventListener('submit', function(e) {
+    e.preventDefault();
+    const name = form.querySelector('[name=name]').value.trim();
+    const email = form.querySelector('[name=email]').value.trim();
+    const service = form.querySelector('[name=service]').value;
+    const message = form.querySelector('[name=message]').value.trim();
+
+    if (!name || !email || !service || !message) {
+      alert('Please fill in all required fields.');
+      return;
+    }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      alert('Please enter a valid email address.');
+      return;
+    }
+
+    const btn = form.querySelector('.form-submit-btn');
+    btn.textContent = 'Sending…';
+    btn.disabled = true;
+
+    setTimeout(() => {
+      form.style.display = 'none';
+      formSuccess.style.display = 'block';
+    }, 900);
+  });
+
+})();
+</script>
+</body>
+</html>
